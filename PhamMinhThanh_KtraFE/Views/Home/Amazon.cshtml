@@ -1,0 +1,502 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Amazon-style Banner/Header -->
+    <div class="amazon-banner">
+        <div class="amazon-banner-top">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="amazon-logo" alt="Amazon" />
+            <div class="deliver">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <span class="deliver-to">Deliver to</span><br />
+                    <span class="country">Vietnam</span>
+                </div>
+            </div>
+            <div class="search-bar">
+                <select>
+                    <option>All</option>
+                </select>
+                <input type="text" placeholder="Search Amazon" />
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="lang">
+                <img src="https://flagcdn.com/us.svg" alt="EN" style="width:20px;vertical-align:middle;" /> EN <i class="fas fa-caret-down"></i>
+            </div>
+            <div class="account">
+                <span style="font-size:0.85em;">Hello, sign in</span><br />
+                <b>Account &amp; Lists <i class="fas fa-caret-down"></i></b>
+            </div>
+            <div class="orders">
+                <span style="font-size:0.85em;">Returns</span><br />
+                <b>&amp; Orders</b>
+            </div>
+            <div class="cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">4</span>
+                Cart
+            </div>
+        </div>
+        <div class="amazon-banner-bottom">
+            <button class="menu-btn"><i class="fas fa-bars"></i> All</button>
+            <span>Today's Deals</span>
+            <span>Prime Video</span>
+            <span>Registry</span>
+            <span>Gift Cards</span>
+            <span>Customer Service</span>
+            <span>Sell</span>
+        </div>
+    </div>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .amazon-banner {
+            width: 100%;
+            background: #131921;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .amazon-banner-top {
+            display: flex;
+            align-items: center;
+            padding: 6px 16px;
+            gap: 18px;
+        }
+
+        .amazon-logo {
+            height: 38px;
+            margin-right: 8px;
+        }
+
+        .deliver {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95em;
+        }
+
+        .deliver-to {
+            color: #ccc;
+            font-size: 0.85em;
+        }
+
+        .country {
+            font-weight: bold;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 1;
+            margin: 0 18px;
+            max-width: 800px;
+        }
+
+            .search-bar select {
+                border: none;
+                padding: 8px 6px;
+                border-radius: 4px 0 0 4px;
+                background: #f3f3f3;
+                color: #333;
+            }
+
+            .search-bar input {
+                flex: 1;
+                padding: 8px;
+                border: none;
+                outline: none;
+                font-size: 1em;
+            }
+
+            .search-bar button {
+                background: #febd69;
+                border: none;
+                padding: 0 18px;
+                border-radius: 0 4px 4px 0;
+                cursor: pointer;
+                font-size: 1.2em;
+            }
+
+        .lang, .account, .orders, .cart {
+            margin: 0 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .cart {
+            position: relative;
+            font-size: 1.1em;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            left: 18px;
+            background: #f08804;
+            color: #111;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .amazon-banner-bottom {
+            background: #232f3e;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 1em;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 4px 10px;
+        }
+
+        .amazon-banner-bottom span {
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 2px;
+        }
+
+            .amazon-banner-bottom span:hover, .menu-btn:hover {
+                background: #37475a;
+            }
+    </style>
+
+
+    <meta name="viewport" content="width=device-width" />
+    <title>Product Detail</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            margin: 0;
+        }
+
+        .main-body {
+            display: flex;
+            max-width: 1300px;
+            margin: 32px auto;
+            gap: 32px;
+        }
+
+        .left-gallery {
+            display: flex;
+        }
+
+        .thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-right: 12px;
+        }
+
+            .thumbs img {
+                width: 48px;
+                border: 2px solid #eee;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+        .main-img img {
+            width: 340px;
+            border-radius: 8px;
+        }
+
+        .center-info {
+            flex: 2;
+        }
+
+        .product-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .ratings {
+            color: #f0c14b;
+            margin-bottom: 8px;
+        }
+
+        .price-row {
+            margin: 8px 0;
+        }
+
+        .price {
+            font-size: 2em;
+            color: #b12704;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #565959;
+            font-size: 1em;
+            margin-left: 8px;
+        }
+
+        .save {
+            color: #007600;
+            font-size: 1em;
+            margin-left: 8px;
+        }
+
+        .color-row, .size-row {
+            margin: 16px 0 8px 0;
+        }
+
+        .color-btn, .size-btn {
+            padding: 8px 16px;
+            margin: 4px 4px 4px 0;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #fff;
+        }
+
+            .color-btn.selected, .size-btn.selected {
+                border: 2px solid #0073bb;
+                background: #e6f2fb;
+            }
+
+        .size-btn {
+            min-width: 60px;
+        }
+
+        .product-details {
+            margin: 24px 0;
+        }
+
+            .product-details h4 {
+                margin-bottom: 8px;
+            }
+
+            .product-details ul {
+                margin: 0;
+                padding-left: 18px;
+            }
+
+        .right-box {
+            min-width: 300px;
+            max-width: 340px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ccc;
+            padding: 24px;
+            height: fit-content;
+        }
+
+            .right-box .price {
+                margin: 0;
+            }
+
+            .right-box .delivery {
+                color: #007600;
+                font-size: 0.95em;
+                margin: 8px 0;
+            }
+
+            .right-box .stock {
+                color: #b12704;
+                font-size: 0.95em;
+                margin: 8px 0;
+            }
+
+            .right-box button {
+                width: 100%;
+                margin: 8px 0;
+                padding: 12px;
+                font-size: 1.1em;
+                border-radius: 4px;
+                border: none;
+                cursor: pointer;
+            }
+
+            .right-box .add-cart {
+                background: #ffd814;
+            }
+
+            .right-box .buy-now {
+                background: #ffa41c;
+            }
+
+            .right-box .qty {
+                width: 48px;
+            }
+
+            .right-box label {
+                font-size: 1em;
+            }
+
+            .right-box .add-list {
+                width: 100%;
+                margin-top: 12px;
+            }
+
+            .right-box .gift {
+                margin: 8px 0;
+            }
+
+        media (max-width: 1100px) {
+            .main-body
+
+        {
+            flex-direction: column;
+        }
+
+        .right-box {
+            margin-left: 0;
+            margin-top: 24px;
+        }
+
+        <style >
+        .thumbnails {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 cột */
+            gap: 10px; /* khoảng cách giữa các ảnh */
+            max-width: 100px; /* giới hạn chiều rộng nếu cần */
+        }
+
+        .thumbnails img {
+            width: 100%; /* tự điều chỉnh theo khung */
+            cursor: pointer;
+        }
+    }
+    </style>
+</head>
+<body>
+    <style>
+        .thumbnails {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 cột */
+            gap: 10px; /* khoảng cách giữa các ảnh */
+            max-width: 100px; /* giới hạn chiều rộng nếu cần */
+        }
+
+            .thumbnails img {
+                width: 100%; /* tự điều chỉnh theo khung */
+                cursor: pointer;
+            }
+    </style>
+    <div class="main-body">
+        <div class="left-gallery">
+            <div class="thumbs">
+                <img src="~/Content/images/gradient green.jpg" onclick="selectImage('gradient green.jpg')" alt="gradient green" />
+                <img src="~/Content/images/black.jpg" onclick="selectImage('black.jpg')" alt="black" />
+                <img src="~/Content/images/purple.jpg" onclick="selectImage('purple.jpg')" alt="purple" />
+                <img src="~/Content/images/pink.jpg" onclick="selectImage('pink.jpg')" alt="pink" />
+                <img src="~/Content/images/red.jpg" onclick="selectImage('red.jpg')" alt="red" />
+                <img src="~/Content/images/dark blue.jpg" onclick="selectImage('dark blue.jpg')" alt="dark blue" />
+                <img src="~/Content/images/white.jpg" onclick="selectImage('white.jpg')" alt="white" />
+            </div>
+            <div class="main-img">
+                <img id="mainProductImage" src="https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SY550_.jpg" alt="Main Product" />
+            </div>
+        </div>
+        <div class="center-info">
+            <div style="color:#555; font-size:0.95em; margin-bottom:8px;">
+                Clothing, Shoes & Jewelry > Women > Clothing > Tops, Tees & Blouses > T-Shirts
+            </div>
+            <div class="product-title">Shersoa Women's 3/4 Sleeve Shirts V Neck Casual Henley Work Tops Blouses</div>
+            <div class="ratings">
+                <span>4.2</span>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span style="color:#007185;">3,159 ratings</span>
+            </div>
+            <div class="price-row">
+                <span class="save">-11%</span>
+                <span class="price" id="productPrice">$19.87</span>
+                <span class="old-price">$22.39</span>
+            </div>
+            <div style="color:#565959; font-size:0.95em;">$45.08 Shipping & Import Charges to Vietnam</div>
+
+            <div class="size-row">
+                <span style="font-weight:bold;">Size:</span>
+                <button class="size-btn" onclick="selectSize('S', 18.75, this)">Small</button>
+                <button class="size-btn" onclick="selectSize('M', 19.87, this)">Medium</button>
+                <button class="size-btn selected" onclick="selectSize('L', 20.99, this)">Large</button>
+                <button class="size-btn" onclick="selectSize('XL', 21.99, this)">X-Large</button>
+                <button class="size-btn" onclick="selectSize('XXL', 22.99, this)">XX-Large</button>
+            </div>
+            <div style="color:#007185; font-size:0.95em; margin:8px 0 0 0; cursor:pointer;">Size Chart <i class="fas fa-caret-down"></i></div>
+            <div class="product-details">
+                <h4>Product details</h4>
+                <ul>
+                    <li><b>Fabric type:</b> 65% Polyester, 30% Rayon, 5% Spandex</li>
+                    <li><b>Care instructions:</b> Hand Wash Only</li>
+                    <li><b>Origin:</b> Imported</li>
+                    <li><b>Closure type:</b> Pull On</li>
+                </ul>
+            </div>
+        </div>
+        <div class="right-box">
+            <div class="price" id="sidebarPrice">$19.87</div>
+            <div class="delivery">Delivery <b>Monday, November 10</b></div>
+            <div class="stock">Only 1 left in stock - order soon.</div>
+            <div style="margin: 12px 0;">
+                <label>Qty: <input class="qty" type="number" min="1" value="1"></label>
+            </div>
+            <button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="buy-now">Buy Now</button>
+            <div style="margin: 12px 0 0 0;">
+                <span style="color:#007185; font-size:0.95em; cursor:pointer;">See more</span>
+            </div>
+            <div class="gift">
+                <input type="checkbox" id="gift" />
+                <label for="gift" style="font-size:0.95em;">Add a gift receipt for easy returns</label>
+            </div>
+            <button class="add-list">Add to List</button>
+        </div>
+    </div>
+    <div class="about-item" style="margin-bottom:24px;">
+        <h4 style="font-size:1.5em; margin-bottom:10px;">About this item</h4>
+        <ul style="font-size:1.1em; color:#111; margin-bottom:8px;">
+            <li>
+                <b>Stylish Design:</b> The basic tops with 3/4 length sleeve, v neck, loose style, solid color, curved hem and front pleated design; it will never go out of style
+            </li>
+            <li>
+                This elegant shirts is perfect for women, ladies and juniors. V-neck details will make the neck appear longer. The white shirt may be a bit see-through, light-colored underwear is recommended
+            </li>
+            <li>
+                <b>Suitable Occasion:</b> The flowy shirts with three-quarter sleeve is suit for casual, work, office, home, shopping, daily life. The notch v neck tops will be the perfect wear with in spring summer autumn and winter
+            </li>
+        </ul>
+
+        <div style="margin-top:12px;">
+            <a href="#" style="color:#007185; font-size:1em; text-decoration:underline;">Report an issue with this product or seller</a>
+        </div>
+    </div>
+    <script>
+        function selectImage(img) {
+            document.getElementById('mainProductImage').src = '/Content/images/' + img;
+        }
+        function selectColor(color, btn) {
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectImage(color + '.jpg');
+        }
+        function selectSize(size, price, btn) {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('productPrice').innerText = '$' + price.toFixed(2);
+            document.getElementById('sidebarPrice').innerText = '$' + price.toFixed(2);
+        }
+
+    </script>
+</body>
+</html>
