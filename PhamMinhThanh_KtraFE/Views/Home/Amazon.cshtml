@@ -1,502 +1,713 @@
-﻿@{
-    Layout = null;
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's 3/4 Sleeve Shirt - Amazon Polished Detail Page</title>
+    <!-- Tải Font Awesome cho các icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        {  
+    font-family: 'Inter', Arial, sans-serif;
+    background: #E3E6E6; /* Amazon Light Gray Background */
+    color: #11181C;
 }
 
-<!DOCTYPE html>
-<html>
-<head>
-    <!-- Amazon-style Banner/Header -->
-    <div class="amazon-banner">
-        <div class="amazon-banner-top">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="amazon-logo" alt="Amazon" />
-            <div class="deliver">
-                <i class="fas fa-map-marker-alt"></i>
-                <div>
-                    <span class="deliver-to">Deliver to</span><br />
-                    <span class="country">Vietnam</span>
-                </div>
-            </div>
-            <div class="search-bar">
-                <select>
-                    <option>All</option>
-                </select>
-                <input type="text" placeholder="Search Amazon" />
-                <button><i class="fas fa-search"></i></button>
-            </div>
-            <div class="lang">
-                <img src="https://flagcdn.com/us.svg" alt="EN" style="width:20px;vertical-align:middle;" /> EN <i class="fas fa-caret-down"></i>
-            </div>
-            <div class="account">
-                <span style="font-size:0.85em;">Hello, sign in</span><br />
-                <b>Account &amp; Lists <i class="fas fa-caret-down"></i></b>
-            </div>
-            <div class="orders">
-                <span style="font-size:0.85em;">Returns</span><br />
-                <b>&amp; Orders</b>
-            </div>
-            <div class="cart">
-                <i class="fas fa-shopping-cart"></i>
-                <span class="cart-count">4</span>
-                Cart
-            </div>
-        </div>
-        <div class="amazon-banner-bottom">
-            <button class="menu-btn"><i class="fas fa-bars"></i> All</button>
-            <span>Today's Deals</span>
-            <span>Prime Video</span>
-            <span>Registry</span>
-            <span>Gift Cards</span>
-            <span>Customer Service</span>
-            <span>Sell</span>
-        </div>
-    </div>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <style>
-        .amazon-banner {
-            width: 100%;
-            background: #131921;
-            color: #fff;
-            font-family: Arial, sans-serif;
-        }
+/* CUSTOM AMAZON COLORS & UTILITIES */
+.amazon-dark { background: #131921; color: white; }
+.amazon-medium { background: #232F3E; color: white; }
+.amazon-link { color: #007185; }
+.amazon-orange { background: #FF9900; }
+.amazon-orange-light { background: #FFD814; }
+.amazon-orange-light:hover { background: #F7CA00; }
+.amazon-price { color: #CC0C39; }
+.amazon-star { color: #F0C14B; }
 
-        .amazon-banner-top {
-            display: flex;
-            align-items: center;
-            padding: 6px 16px;
-            gap: 18px;
-        }
+/* HEADER STYLES */
+.header-top {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+}
+.header-top > div {
+    padding: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.header-top > div:hover { border-color: white; border-radius: 4px; }
 
-        .amazon-logo {
-            height: 38px;
-            margin-right: 8px;
-        }
+.search-bar-wrapper {
+    flex-grow: 1;
+    display: flex;
+    max-width: 800px;
+    height: 40px;
+    margin: 0 16px;
+}
+.search-bar-wrapper:focus-within {
+     box-shadow: 0 0 0 3px #F90;
+     border-radius: 6px;
+}
+.search-bar-wrapper select,
+.search-bar-wrapper input,
+.search-bar-wrapper button {
+    border: none;
+    outline: none;
+}
+.search-bar-wrapper select {
+    background: #F3F3F3;
+    border-radius: 4px 0 0 4px;
+    padding: 0 10px;
+    cursor: pointer;
+}
+.search-bar-wrapper input {
+    flex-grow: 1;
+    padding: 0 10px;
+}
+.search-bar-wrapper button {
+    background: #FEBD69;
+    width: 45px;
+    border-radius: 0 4px 4px 0;
+}
+.search-bar-wrapper button:hover { background: #F3A847; }
 
-        .deliver {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.95em;
-        }
+/* MAIN LAYOUT */
+.product-container {
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 18px;
+    display: grid;
+    gap: 24px;
+    /* Layout cho Desktop: Gallery (1.5fr) | Info (3fr) | Buy Box (1.5fr) */
+    grid-template-columns: 1.5fr 3fr 1.5fr;
+}
 
-        .deliver-to {
-            color: #ccc;
-            font-size: 0.85em;
-        }
+/* CỘT 1 & 2: THUMBNAILS + IMAGE + INFO */
+.product-gallery {
+    display: flex;
+}
+.vertical-thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 12px;
+}
+.thumb-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border: 2px solid #E3E6E6;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.thumb-img:hover { border-color: #C8D0D3; }
+.thumb-img.selected { border-color: #007185; box-shadow: 0 0 0 1px #007185; }
 
-        .country {
-            font-weight: bold;
-        }
+.main-image-area {
+    flex-grow: 1;
+    min-width: 300px;
+    max-width: 450px;
+}
+.main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    cursor: zoom-in;
+}
 
-        .search-bar {
-            display: flex;
-            flex: 1;
-            margin: 0 18px;
-            max-width: 800px;
-        }
+/* CỘT 3: BUY BOX */
+.buy-box {
+    border: 1px solid #D5D9D9;
+    border-radius: 8px;
+    padding: 16px;
+    background: white;
+    box-shadow: 0 1px 2px rgba(15, 17, 17, 0.15);
+}
 
-            .search-bar select {
-                border: none;
-                padding: 8px 6px;
-                border-radius: 4px 0 0 4px;
-                background: #f3f3f3;
-                color: #333;
-            }
+.buy-box .qty-select {
+    border: 1px solid #D5D9D9;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.9em;
+    background-color: #F0F2F2;
+    cursor: pointer;
+    outline: none;
+}
 
-            .search-bar input {
-                flex: 1;
-                padding: 8px;
-                border: none;
-                outline: none;
-                font-size: 1em;
-            }
+.shipping-detail { color: #007185; font-size: 0.9em; cursor: pointer;}
+.in-stock { color: #007600; font-weight: 700; margin: 12px 0; }
 
-            .search-bar button {
-                background: #febd69;
-                border: none;
-                padding: 0 18px;
-                border-radius: 0 4px 4px 0;
-                cursor: pointer;
-                font-size: 1.2em;
-            }
+/* Size/Color Selectors */
+.selector-btn {
+    border: 1px solid #D5D9D9;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.85em;
+    margin-right: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.selector-btn:hover { background-color: #F0F2F2; }
+.selector-btn.selected {
+    border-color: #007185;
+    box-shadow: 0 0 0 1px #007185;
+    font-weight: 600;
+}
 
-        .lang, .account, .orders, .cart {
-            margin: 0 8px;
-            text-align: center;
-            cursor: pointer;
-        }
+/* --- MODAL STYLES (UNIQUE/POLISHED) --- */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+.modal-inner {
+    display: flex;
+    max-width: 1100px;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.modal-main-view {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.modal-main-image {
+    max-width: 100%;
+    max-height: calc(90vh - 40px);
+    object-fit: contain;
+}
+.modal-side-gallery {
+    width: 120px;
+    padding: 20px 10px;
+    background: #F0F2F2;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 1px solid #D5D9D9;
+}
+.modal-side-gallery img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border: 2px solid #D5D9D9;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.modal-side-gallery img:hover { border-color: #FF9900; }
+.modal-side-gallery img.selected { border-color: #007185; box-shadow: 0 0 0 1px #007185; }
 
-        .cart {
-            position: relative;
-            font-size: 1.1em;
-        }
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 30px;
+    color: #fff;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close-btn:hover { color: #FF9900; }
 
-        .cart-count {
-            position: absolute;
-            top: -8px;
-            left: 18px;
-            background: #f08804;
-            color: #111;
-            border-radius: 50%;
-            padding: 2px 6px;
-            font-size: 0.9em;
-            font-weight: bold;
-        }
-
-        .amazon-banner-bottom {
-            background: #232f3e;
-            padding: 6px 16px;
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            font-size: 1em;
-        }
-
-        .menu-btn {
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 1em;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            padding: 4px 10px;
-        }
-
-        .amazon-banner-bottom span {
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 2px;
-        }
-
-            .amazon-banner-bottom span:hover, .menu-btn:hover {
-                background: #37475a;
-            }
-    </style>
-
-
-    <meta name="viewport" content="width=device-width" />
-    <title>Product Detail</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff;
-            margin: 0;
-        }
-
-        .main-body {
-            display: flex;
-            max-width: 1300px;
-            margin: 32px auto;
-            gap: 32px;
-        }
-
-        .left-gallery {
-            display: flex;
-        }
-
-        .thumbs {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-right: 12px;
-        }
-
-            .thumbs img {
-                width: 48px;
-                border: 2px solid #eee;
-                border-radius: 4px;
-                cursor: pointer;
-            }
-
-        .main-img img {
-            width: 340px;
-            border-radius: 8px;
-        }
-
-        .center-info {
-            flex: 2;
-        }
-
-        .product-title {
-            font-size: 1.5em;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
-        .ratings {
-            color: #f0c14b;
-            margin-bottom: 8px;
-        }
-
-        .price-row {
-            margin: 8px 0;
-        }
-
-        .price {
-            font-size: 2em;
-            color: #b12704;
-        }
-
-        .old-price {
-            text-decoration: line-through;
-            color: #565959;
-            font-size: 1em;
-            margin-left: 8px;
-        }
-
-        .save {
-            color: #007600;
-            font-size: 1em;
-            margin-left: 8px;
-        }
-
-        .color-row, .size-row {
-            margin: 16px 0 8px 0;
-        }
-
-        .color-btn, .size-btn {
-            padding: 8px 16px;
-            margin: 4px 4px 4px 0;
-            border: 1px solid #aaa;
-            border-radius: 4px;
-            cursor: pointer;
-            background: #fff;
-        }
-
-            .color-btn.selected, .size-btn.selected {
-                border: 2px solid #0073bb;
-                background: #e6f2fb;
-            }
-
-        .size-btn {
-            min-width: 60px;
-        }
-
-        .product-details {
-            margin: 24px 0;
-        }
-
-            .product-details h4 {
-                margin-bottom: 8px;
-            }
-
-            .product-details ul {
-                margin: 0;
-                padding-left: 18px;
-            }
-
-        .right-box {
-            min-width: 300px;
-            max-width: 340px;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px #ccc;
-            padding: 24px;
-            height: fit-content;
-        }
-
-            .right-box .price {
-                margin: 0;
-            }
-
-            .right-box .delivery {
-                color: #007600;
-                font-size: 0.95em;
-                margin: 8px 0;
-            }
-
-            .right-box .stock {
-                color: #b12704;
-                font-size: 0.95em;
-                margin: 8px 0;
-            }
-
-            .right-box button {
-                width: 100%;
-                margin: 8px 0;
-                padding: 12px;
-                font-size: 1.1em;
-                border-radius: 4px;
-                border: none;
-                cursor: pointer;
-            }
-
-            .right-box .add-cart {
-                background: #ffd814;
-            }
-
-            .right-box .buy-now {
-                background: #ffa41c;
-            }
-
-            .right-box .qty {
-                width: 48px;
-            }
-
-            .right-box label {
-                font-size: 1em;
-            }
-
-            .right-box .add-list {
-                width: 100%;
-                margin-top: 12px;
-            }
-
-            .right-box .gift {
-                margin: 8px 0;
-            }
-
-        media (max-width: 1100px) {
-            .main-body
-
-        {
-            flex-direction: column;
-        }
-
-        .right-box {
-            margin-left: 0;
-            margin-top: 24px;
-        }
-
-        <style >
-        .thumbnails {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr); /* 2 cột */
-            gap: 10px; /* khoảng cách giữa các ảnh */
-            max-width: 100px; /* giới hạn chiều rộng nếu cần */
-        }
-
-        .thumbnails img {
-            width: 100%; /* tự điều chỉnh theo khung */
-            cursor: pointer;
-        }
+/* RESPONSIVE - MOBILE LAYOUT (Stacking) */
+   {
+    .product-container {
+        grid-template-columns: 1fr; /* Stack columns vertically */
+        padding: 0 8px;
     }
+
+    .header-top { display: none; } /* Simplify header on mobile */
+    .header-mobile { display: flex; padding: 10px; align-items: center; background: #131921;}
+    .search-bar-wrapper { display: none; }
+
+    .product-gallery {
+        flex-direction: column; /* Stack thumbs and main image */
+    }
+    .vertical-thumbs {
+        display: none; /* Hide vertical thumbs, use below image for color selection */
+    }
+    .main-image-area {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+    .buy-box {
+        order: -1; /* Move buy box to the top on mobile for quick access */
+        margin-bottom: 16px;
+        border: none;
+        box-shadow: none;
+        border-bottom: 1px solid #D5D9D9;
+        border-radius: 0;
+    }
+
+    .modal-inner {
+        flex-direction: column;
+        max-height: 95vh;
+        max-width: 95vw;
+    }
+    .modal-side-gallery {
+        width: 100%;
+        height: 100px;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px;
+        border-left: none;
+        border-top: 1px solid #D5D9D9;
+        flex-shrink: 0;
+    }
+    .modal-side-gallery img {
+        width: 60px;
+        height: 60px;
+    }
+}
     </style>
 </head>
-<body>
-    <style>
-        .thumbnails {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr); /* 2 cột */
-            gap: 10px; /* khoảng cách giữa các ảnh */
-            max-width: 100px; /* giới hạn chiều rộng nếu cần */
-        }
+<body class="min-h-screen">
+    <!-- Amazon Header -->
+    <header class="sticky top-0 z-50 shadow">
+        <div class="amazon-dark">
+            <div class="header-top max-w-[1400px] mx-auto">
+                <i class="fa-solid fa-bars text-xl mr-4 cursor-pointer"></i>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="h-5 mr-6" />
+                <div class="flex items-center text-xs">
+                    <i class="fa-solid fa-location-dot mr-1 text-base"></i>
+                    <div>
+                        <span class="text-gray-400">Giao đến</span><br />
+                        <span class="font-bold">Việt Nam</span>
+                    </div>
+                </div>
 
-            .thumbnails img {
-                width: 100%; /* tự điều chỉnh theo khung */
-                cursor: pointer;
-            }
-    </style>
-    <div class="main-body">
-        <div class="left-gallery">
-            <div class="thumbs">
-                <img src="~/Content/images/gradient green.jpg" onclick="selectImage('gradient green.jpg')" alt="gradient green" />
-                <img src="~/Content/images/black.jpg" onclick="selectImage('black.jpg')" alt="black" />
-                <img src="~/Content/images/purple.jpg" onclick="selectImage('purple.jpg')" alt="purple" />
-                <img src="~/Content/images/pink.jpg" onclick="selectImage('pink.jpg')" alt="pink" />
-                <img src="~/Content/images/red.jpg" onclick="selectImage('red.jpg')" alt="red" />
-                <img src="~/Content/images/dark blue.jpg" onclick="selectImage('dark blue.jpg')" alt="dark blue" />
-                <img src="~/Content/images/white.jpg" onclick="selectImage('white.jpg')" alt="white" />
-            </div>
-            <div class="main-img">
-                <img id="mainProductImage" src="https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SY550_.jpg" alt="Main Product" />
+                <div class="search-bar-wrapper">
+                    <select class="h-full">
+                        <option>Tất cả</option>
+                        <option>Thời trang</option>
+                        <option>Điện tử</option>
+                    </select>
+                    <input type="text" placeholder="Tìm kiếm Amazon" class="h-full" />
+                    <button class="h-full"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="flex items-end text-xs ml-auto">
+                    <span class="text-gray-400">Xin chào, Đăng nhập</span><br />
+                    <span class="font-bold">Tài khoản &amp; Danh sách <i class="fa-solid fa-caret-down ml-1"></i></span>
+                </div>
+                <div class="text-xs ml-4">
+                    <span class="text-gray-400">Đơn hàng</span><br />
+                    <span class="font-bold">Đã đặt</span>
+                </div>
+                <div class="flex items-end ml-4 relative">
+                    <i class="fa-solid fa-cart-shopping text-3xl"></i>
+                    <span class="absolute top-1 left-4 font-bold text-lg text-[#FEBD69]">4</span>
+                    <span class="text-sm font-bold ml-1 mt-auto">Giỏ hàng</span>
+                </div>
             </div>
         </div>
-        <div class="center-info">
-            <div style="color:#555; font-size:0.95em; margin-bottom:8px;">
-                Clothing, Shoes & Jewelry > Women > Clothing > Tops, Tees & Blouses > T-Shirts
-            </div>
-            <div class="product-title">Shersoa Women's 3/4 Sleeve Shirts V Neck Casual Henley Work Tops Blouses</div>
-            <div class="ratings">
-                <span>4.2</span>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star-half-alt"></i>
-                <span style="color:#007185;">3,159 ratings</span>
-            </div>
-            <div class="price-row">
-                <span class="save">-11%</span>
-                <span class="price" id="productPrice">$19.87</span>
-                <span class="old-price">$22.39</span>
-            </div>
-            <div style="color:#565959; font-size:0.95em;">$45.08 Shipping & Import Charges to Vietnam</div>
-
-            <div class="size-row">
-                <span style="font-weight:bold;">Size:</span>
-                <button class="size-btn" onclick="selectSize('S', 18.75, this)">Small</button>
-                <button class="size-btn" onclick="selectSize('M', 19.87, this)">Medium</button>
-                <button class="size-btn selected" onclick="selectSize('L', 20.99, this)">Large</button>
-                <button class="size-btn" onclick="selectSize('XL', 21.99, this)">X-Large</button>
-                <button class="size-btn" onclick="selectSize('XXL', 22.99, this)">XX-Large</button>
-            </div>
-            <div style="color:#007185; font-size:0.95em; margin:8px 0 0 0; cursor:pointer;">Size Chart <i class="fas fa-caret-down"></i></div>
-            <div class="product-details">
-                <h4>Product details</h4>
-                <ul>
-                    <li><b>Fabric type:</b> 65% Polyester, 30% Rayon, 5% Spandex</li>
-                    <li><b>Care instructions:</b> Hand Wash Only</li>
-                    <li><b>Origin:</b> Imported</li>
-                    <li><b>Closure type:</b> Pull On</li>
-                </ul>
+        <div class="amazon-medium py-2 text-sm text-white shadow">
+            <div class="max-w-[1400px] mx-auto flex gap-4 px-4">
+                <span class="font-bold cursor-pointer hover:underline">Ưu đãi hôm nay</span>
+                <span class="cursor-pointer hover:underline">Dịch vụ khách hàng</span>
+                <span class="cursor-pointer hover:underline">Đồ điện tử</span>
+                <span class="cursor-pointer hover:underline">Thời trang</span>
             </div>
         </div>
-        <div class="right-box">
-            <div class="price" id="sidebarPrice">$19.87</div>
-            <div class="delivery">Delivery <b>Monday, November 10</b></div>
-            <div class="stock">Only 1 left in stock - order soon.</div>
-            <div style="margin: 12px 0;">
-                <label>Qty: <input class="qty" type="number" min="1" value="1"></label>
+    </header>
+
+    <!-- MOBILE HEADER (Displayed only on mobile) -->
+    <div class="header-mobile hidden">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="h-5 mr-4" />
+        <div class="flex-grow"></div>
+        <i class="fa-solid fa-location-dot text-white text-base mr-3"></i>
+        <i class="fa-solid fa-cart-shopping text-white text-xl relative"><span class="absolute -top-3 left-3 text-sm font-bold text-[#FEBD69]">4</span></i>
+    </div>
+
+    <!-- MAIN PRODUCT CONTENT -->
+    <div class="product-container">
+
+        <!-- CỘT 1 & 2: THUMBNAILS & IMAGE & INFO -->
+        <div class="col-span-2 flex flex-col md:flex-row">
+            <!-- Thumbnails dọc (Chỉ hiện desktop) -->
+            <div class="vertical-thumbs hidden md:flex" id="desktopThumbs">
+                <!-- Data for thumbnails (using placeholder images that change with color) -->
+                <img src="https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SY550_.jpg"
+                     data-color="green"
+                     data-full="https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SL1500_.jpg"
+                     class="thumb-img selected"
+                     onclick="selectImage(this)"
+                     alt="Thumbnail Green 1" />
+                <img src="https://placehold.co/48x48/000000/ffffff?text=B"
+                     data-color="black"
+                     data-full="https://placehold.co/700x1000/000000/ffffff?text=Black+Shirt+View+1"
+                     class="thumb-img"
+                     onclick="selectImage(this)"
+                     alt="Thumbnail Black 1" />
+                <img src="https://placehold.co/48x48/800080/ffffff?text=P"
+                     data-color="purple"
+                     data-full="https://placehold.co/700x1000/800080/ffffff?text=Purple+Shirt+View+1"
+                     class="thumb-img"
+                     onclick="selectImage(this)"
+                     alt="Thumbnail Purple 1" />
+                <img src="https://placehold.co/48x48/ffc0cb/333333?text=Pi"
+                     data-color="pink"
+                     data-full="https://placehold.co/700x1000/ffc0cb/333333?text=Pink+Shirt+View+1"
+                     class="thumb-img"
+                     onclick="selectImage(this)"
+                     alt="Thumbnail Pink 1" />
             </div>
-            <button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
-            <button class="buy-now">Buy Now</button>
-            <div style="margin: 12px 0 0 0;">
-                <span style="color:#007185; font-size:0.95em; cursor:pointer;">See more</span>
+
+            <!-- Main Image Area -->
+            <div class="main-image-area flex-shrink-0">
+                <img id="mainProductImage"
+                     src="https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SL1500_.jpg"
+                     alt="Main Product Image"
+                     class="main-image shadow-md"
+                     onclick="openImageModal(this.src)" />
+
+                <!-- Thumbnails ngang (Chỉ hiện mobile) -->
+                <div class="flex justify-center gap-2 mt-4 md:hidden" id="mobileThumbs">
+                    <!-- Images here are for color selection only, not different views -->
+                    <img src="https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SY550_.jpg"
+                         data-color="green"
+                         data-full="https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SL1500_.jpg"
+                         class="thumb-img selected"
+                         onclick="selectColor(this)"
+                         alt="Color Green" />
+                    <img src="https://placehold.co/48x48/000000/ffffff?text=B"
+                         data-color="black"
+                         data-full="https://placehold.co/700x1000/000000/ffffff?text=Black+Shirt+View+1"
+                         class="thumb-img"
+                         onclick="selectColor(this)"
+                         alt="Color Black" />
+                    <img src="https://placehold.co/48x48/800080/ffffff?text=P"
+                         data-color="purple"
+                         data-full="https://placehold.co/700x1000/800080/ffffff?text=Purple+Shirt+View+1"
+                         class="thumb-img"
+                         onclick="selectColor(this)"
+                         alt="Color Purple" />
+                </div>
             </div>
-            <div class="gift">
-                <input type="checkbox" id="gift" />
-                <label for="gift" style="font-size:0.95em;">Add a gift receipt for easy returns</label>
+
+            <!-- Product Information -->
+            <div class="flex-grow ml-0 md:ml-8 mt-6 md:mt-0">
+                <div class="amazon-link text-sm mb-1 cursor-pointer hover:underline">Thương hiệu: Shersoa</div>
+                <h1 class="text-xl md:text-2xl font-semibold mb-2">Áo Sơ Mi Tay Lửng Cổ Chữ V Thường Ngày Cao Cấp Dành Cho Nữ</h1>
+
+                <!-- Ratings -->
+                <div class="flex items-center border-b border-gray-200 pb-3 mb-3">
+                    <span class="font-bold mr-1">4.2</span>
+                    <span class="amazon-star">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </span>
+                    <span class="amazon-link text-sm ml-2 cursor-pointer hover:underline">3,159 đánh giá</span>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-4">
+                    <div class="text-xs text-gray-500">Giá:</div>
+                    <div class="amazon-price text-3xl font-bold" id="productPrice">$19.87</div>
+                    <div class="text-sm text-gray-500 mt-1">
+                        Tiết kiệm: <span class="amazon-price font-semibold">$2.52 (11%)</span>.
+                        <span class="ml-2">Giá cũ: <span class="line-through">$22.39</span></span>
+                    </div>
+                </div>
+
+                <!-- Color Selection -->
+                <div class="mb-6">
+                    <span class="font-bold">Màu sắc:</span> <span id="selectedColorName" class="font-semibold text-gray-800">Green</span>
+                    <div class="flex gap-2 mt-2">
+                        <!-- Color swatches (using the same logic as thumbnails) -->
+                        <div class="w-10 h-10 rounded-full border-2 border-transparent cursor-pointer selected-color-swatch selected"
+                             style="background-color: #5F9EA0;"
+                             data-color="Green"
+                             data-image-src="https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SL1500_.jpg"
+                             onclick="selectColorSwatch(this)"></div>
+
+                        <div class="w-10 h-10 rounded-full border-2 border-transparent cursor-pointer selected-color-swatch"
+                             style="background-color: #000000;"
+                             data-color="Black"
+                             data-image-src="https://placehold.co/700x1000/000000/ffffff?text=Black+Shirt+View+1"
+                             onclick="selectColorSwatch(this)"></div>
+
+                        <div class="w-10 h-10 rounded-full border-2 border-transparent cursor-pointer selected-color-swatch"
+                             style="background-color: #800080;"
+                             data-color="Purple"
+                             data-image-src="https://placehold.co/700x1000/800080/ffffff?text=Purple+Shirt+View+1"
+                             onclick="selectColorSwatch(this)"></div>
+                    </div>
+                </div>
+
+                <!-- Size Selection -->
+                <div class="mb-6">
+                    <span class="font-bold">Kích cỡ:</span>
+                    <div class="mt-2">
+                        <button class="selector-btn" onclick="selectSize(this, 'S', 18.75)">Small</button>
+                        <button class="selector-btn selected" onclick="selectSize(this, 'M', 19.87)">Medium</button>
+                        <button class="selector-btn" onclick="selectSize(this, 'L', 20.99)">Large</button>
+                        <button class="selector-btn" onclick="selectSize(this, 'XL', 21.99)">X-Large</button>
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="border-t border-gray-200 pt-4">
+                    <h2 class="text-xl font-bold mb-2">Chi tiết sản phẩm</h2>
+                    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+                        <li>**Loại vải:** 65% Polyester, 30% Rayon, 5% Spandex</li>
+                        <li>**Hướng dẫn giặt:** Chỉ giặt tay</li>
+                        <li>**Phong cách:** Thiết kế cổ chữ V, tay 3/4, dáng suông thoải mái.</li>
+                        <li>**Hoàn hảo cho:** Văn phòng, thường ngày, hoặc các buổi dạo phố.</li>
+                    </ul>
+                </div>
+
             </div>
-            <button class="add-list">Add to List</button>
+        </div>
+
+        <!-- CỘT 3: BUY BOX (Hộp mua hàng) -->
+        <div class="buy-box">
+            <div class="amazon-price text-2xl font-bold mb-3" id="sidebarPrice">$19.87</div>
+            <div class="text-sm font-bold mb-3">
+                <span class="in-stock">Còn hàng.</span>
+            </div>
+            <div class="text-sm mb-4">
+                Giao hàng đến Việt Nam:
+                <span class="font-bold">Thứ Hai, 10 Tháng 11</span>.
+                <div class="shipping-detail hover:text-red-700">Chi tiết vận chuyển</div>
+            </div>
+
+            <div class="flex items-center mb-4">
+                <label for="qty" class="mr-2 text-sm">Số lượng:</label>
+                <select id="qty" class="qty-select">
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                </select>
+            </div>
+
+            <button class="amazon-orange-light w-full py-2.5 rounded-full font-bold shadow-md transition duration-150 mb-2">
+                <i class="fa-solid fa-cart-plus mr-1"></i> Thêm vào Giỏ hàng
+            </button>
+            <button class="amazon-orange w-full py-2.5 rounded-full font-bold shadow-md transition duration-150">
+                Mua ngay
+            </button>
+
+            <div class="text-xs text-gray-500 mt-4 border-t pt-3">
+                <div class="flex items-center mb-1">
+                    <i class="fa-solid fa-lock mr-2"></i>
+                    Giao dịch an toàn
+                </div>
+                <div class="flex items-center">
+                    <i class="fa-regular fa-calendar-days mr-2"></i>
+                    Trả hàng miễn phí đến 30 ngày
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- About Item Section (Below main content) -->
+    <div class="max-w-[1400px] mx-auto px-4 mt-8 pb-10">
+        <h2 class="text-2xl font-bold mb-4">Mô tả sản phẩm</h2>
+        <p class="text-gray-700 leading-relaxed">
+            Chiếc áo sơ mi tay lửng cổ chữ V này là sự lựa chọn hoàn hảo cho phong cách thường ngày thanh lịch và thoải mái. Với chất liệu mềm mại, co giãn, nó mang lại sự vừa vặn tôn dáng mà không gây cảm giác bó chặt. Chi tiết xếp ly nhẹ ở mặt trước giúp che khuyết điểm và tạo độ bồng bềnh nữ tính.
+        </p>
+        <p class="text-gray-700 mt-3 leading-relaxed">
+            Sản phẩm có nhiều màu sắc phong phú, dễ dàng phối hợp với quần jean, quần tây hoặc váy. Rất phù hợp cho các hoạt động từ đi làm công sở đến dạo phố cuối tuần. Hãy chọn kích cỡ phù hợp nhất với bạn theo bảng size chi tiết của chúng tôi.
+        </p>
+    </div>
+
+    <!-- MODAL FOR IMAGE ZOOM -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal(event)">
+        <span class="close-btn" onclick="document.getElementById('imageModal').style.display='none'">&times;</span>
+        <div class="modal-inner">
+            <!-- Side Gallery in Modal -->
+            <div class="modal-side-gallery" id="modalSideGallery">
+                <!-- Thumbnails sẽ được JS đổ vào đây -->
+            </div>
+            <!-- Main Image View -->
+            <div class="modal-main-view">
+                <img id="modalMainImage" src="" class="modal-main-image">
+            </div>
         </div>
     </div>
-    <div class="about-item" style="margin-bottom:24px;">
-        <h4 style="font-size:1.5em; margin-bottom:10px;">About this item</h4>
-        <ul style="font-size:1.1em; color:#111; margin-bottom:8px;">
-            <li>
-                <b>Stylish Design:</b> The basic tops with 3/4 length sleeve, v neck, loose style, solid color, curved hem and front pleated design; it will never go out of style
-            </li>
-            <li>
-                This elegant shirts is perfect for women, ladies and juniors. V-neck details will make the neck appear longer. The white shirt may be a bit see-through, light-colored underwear is recommended
-            </li>
-            <li>
-                <b>Suitable Occasion:</b> The flowy shirts with three-quarter sleeve is suit for casual, work, office, home, shopping, daily life. The notch v neck tops will be the perfect wear with in spring summer autumn and winter
-            </li>
-        </ul>
 
-        <div style="margin-top:12px;">
-            <a href="#" style="color:#007185; font-size:1em; text-decoration:underline;">Report an issue with this product or seller</a>
-        </div>
-    </div>
     <script>
-        function selectImage(img) {
-            document.getElementById('mainProductImage').src = '/Content/images/' + img;
-        }
-        function selectColor(color, btn) {
-            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+        // Data mẫu (có thể mở rộng thêm các view ảnh khác)
+        const productData = {
+            'Green': [
+                { src: "https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SL1500_.jpg", thumb: "https://m.media-amazon.com/images/I/81iL1aBXIlL._AC_SY550_.jpg" },
+                { src: "https://m.media-amazon.com/images/I/81dQiUKdgiL._AC_SY550_.jpg", thumb: "https://m.media-amazon.com/images/I/81dQiUKdgiL._AC_SY550_.jpg" },
+                { src: "https://m.media-amazon.com/images/I/819ICxiwIyL._AC_SY550_.jpg", thumb: "https://m.media-amazon.com/images/I/819ICxiwIyL._AC_SY550_.jpg" }
+            ],
+            'Black': [
+                { src: "https://m.media-amazon.com/images/I/811uAUqON+L._AC_SY445_.jpg", thumb: "https://m.media-amazon.com/images/I/811uAUqON+L._AC_SY445_.jpg" },
+                { src: "https://m.media-amazon.com/images/I/71aNk8Io4SL._AC_SY445_.jpg", thumb: "https://m.media-amazon.com/images/I/71aNk8Io4SL._AC_SY445_.jpg" }
+            ],
+            'Purple': [
+                { src: "https://m.media-amazon.com/images/I/71xfkmL+mDL._AC_SY550_.jpg", thumb: "https://m.media-amazon.com/images/I/71xfkmL+mDL._AC_SY550_.jpg" },
+                { src: "https://m.media-amazon.com/images/I/71KQO7Dfr3L._AC_SY550_.jpg", thumb: "https://m.media-amazon.com/images/I/71KQO7Dfr3L._AC_SY550_.jpg" }
+            ],
+        };
+
+        let currentActiveColor = 'Green';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Thiết lập giá và kích thước ban đầu
+            const initialPrice = 19.87;
+            document.getElementById('productPrice').innerText = '$' + initialPrice.toFixed(2);
+            document.getElementById('sidebarPrice').innerText = '$' + initialPrice.toFixed(2);
+
+            // Đánh dấu size M là chọn ban đầu
+            document.querySelector('.selector-btn:nth-child(2)').classList.add('selected');
+
+            // Cập nhật tên màu ban đầu
+            document.getElementById('selectedColorName').innerText = currentActiveColor;
+        });
+
+        // Hàm chọn kích cỡ và cập nhật giá
+        function selectSize(btn, size, price) {
+            document.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
-            selectImage(color + '.jpg');
-        }
-        function selectSize(size, price, btn) {
-            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
+
+            // Cập nhật giá
             document.getElementById('productPrice').innerText = '$' + price.toFixed(2);
             document.getElementById('sidebarPrice').innerText = '$' + price.toFixed(2);
         }
 
+        // Hàm chọn màu từ swatch (vòng tròn màu)
+        function selectColorSwatch(swatch) {
+            const color = swatch.getAttribute('data-color');
+            const newImageSrc = swatch.getAttribute('data-image-src');
+
+            // 1. Cập nhật tên màu
+            document.getElementById('selectedColorName').innerText = color;
+            currentActiveColor = color;
+
+            // 2. Cập nhật ảnh chính
+            document.getElementById('mainProductImage').src = newImageSrc;
+
+            // 3. Cập nhật trạng thái selected của swatches
+            document.querySelectorAll('.selected-color-swatch').forEach(s => s.classList.remove('selected'));
+            swatch.classList.add('selected');
+
+            // 4. Cập nhật thumbnail dọc (nếu có)
+            updateVerticalThumbnails(color);
+        }
+
+        // Hàm cập nhật thumbnail dọc theo màu đã chọn
+        function updateVerticalThumbnails(color) {
+            const verticalThumbs = document.getElementById('desktopThumbs');
+            verticalThumbs.innerHTML = '';
+
+            const images = productData[color] || [];
+            if (images.length === 0) return;
+
+            images.forEach((img, index) => {
+                const imgElement = document.createElement('img');
+                imgElement.src = img.thumb;
+                imgElement.setAttribute('data-full', img.src);
+                imgElement.setAttribute('data-color', color);
+                imgElement.className = 'thumb-img';
+                imgElement.onclick = () => selectImage(imgElement);
+
+                // Đặt ảnh đầu tiên là selected
+                if (index === 0) {
+                    imgElement.classList.add('selected');
+                }
+                verticalThumbs.appendChild(imgElement);
+            });
+
+            // Đặt ảnh chính là ảnh đầu tiên của màu mới
+            document.getElementById('mainProductImage').src = images[0].src;
+        }
+
+
+        // Hàm chọn ảnh từ thumbnail (cả dọc và trong modal)
+        function selectImage(imgElement) {
+            const fullSrc = imgElement.getAttribute('data-full');
+            const color = imgElement.getAttribute('data-color');
+
+            // 1. Cập nhật ảnh chính trên trang
+            document.getElementById('mainProductImage').src = fullSrc;
+
+            // 2. Cập nhật ảnh trong modal (nếu modal đang mở)
+            const modalMainImage = document.getElementById('modalMainImage');
+            if (modalMainImage) {
+                modalMainImage.src = fullSrc;
+            }
+
+            // 3. Cập nhật trạng thái selected cho tất cả thumbs của màu hiện tại (trên trang chính và modal)
+            document.querySelectorAll('.thumb-img, .modal-side-gallery img').forEach(b => {
+                if (b.getAttribute('data-color') === color) {
+                    b.classList.remove('selected');
+                }
+            });
+
+            // 4. Đánh dấu selected cho thumbnail được click
+            // Kiểm tra và đánh dấu cho thumbnail trên trang chính
+            document.querySelectorAll(`.thumb-img[data-full="${fullSrc}"]`).forEach(b => b.classList.add('selected'));
+            // Kiểm tra và đánh dấu cho thumbnail trong modal
+            document.querySelectorAll(`.modal-side-gallery img[data-full="${fullSrc}"]`).forEach(b => b.classList.add('selected'));
+        }
+
+        // --- Modal Functions ---
+
+        function openImageModal(initialImageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalMainImage = document.getElementById('modalMainImage');
+            const modalSideGallery = document.getElementById('modalSideGallery');
+
+            // Lấy danh sách ảnh cho màu hiện tại
+            const images = productData[currentActiveColor] || [];
+
+            // 1. Đổ dữ liệu vào side gallery trong modal
+            modalSideGallery.innerHTML = '';
+            let defaultSelectedSrc = initialImageSrc;
+
+            images.forEach((img) => {
+                const imgElement = document.createElement('img');
+                imgElement.src = img.thumb;
+                imgElement.setAttribute('data-full', img.src);
+                imgElement.setAttribute('data-color', currentActiveColor);
+
+                // Gắn hàm selectImage để cập nhật ảnh chính trong modal
+                imgElement.onclick = () => selectImage(imgElement);
+
+                // Đánh dấu ảnh đang hiển thị là selected
+                if (img.src === defaultSelectedSrc) {
+                    imgElement.classList.add('selected');
+                }
+                modalSideGallery.appendChild(imgElement);
+            });
+
+            // 2. Thiết lập ảnh chính trong modal
+            modalMainImage.src = initialImageSrc;
+
+            // 3. Hiển thị modal
+            modal.style.display = 'flex';
+        }
+
+        function closeImageModal(event) {
+            const modal = document.getElementById('imageModal');
+            // Đóng khi click vào background hoặc nút đóng
+            if (event.target === modal || event.target.className === 'close-btn') {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Khởi tạo thumbnail dọc cho lần đầu tiên
+        updateVerticalThumbnails(currentActiveColor);
     </script>
 </body>
 </html>
